@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Boutique – Gérez votre boutique depuis votre téléphone</title>
+<meta name="description" content="Ventes, stock, dépenses, dettes des clients et bilan du mois sur votre téléphone. 7 jours d’essai gratuit.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="media/logo-192.png">
+<meta property="og:title" content="Ma Boutique – Gérez votre boutique depuis votre téléphone">
+<meta property="og:image" content="media/logo-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--g:#0F5132;--gd:#0B2E1F;--gl:#E4F1EA;--o:#F2A900;--bg:#FBFAF5;--t:#14231B;--m:#4A5A50;--b:#E3E0D2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.5}
+a{text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{overflow-wrap:break-word}
+h2{margin:0 0 8px;font-size:34px;font-weight:800}
+.sub{margin:0 0 32px;font-size:18px;color:var(--m)}
+section{padding:56px 0 8px}
+.btn{display:inline-block;font-weight:700;font-size:18px;padding:16px 28px;border-radius:12px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--o);color:var(--gd)}
+.b2{color:#fff;border:2px solid #fff;font-weight:600}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 30%,#17724A 0,var(--g) 45%,var(--gd) 100%);color:#fff;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+.logo img{border-radius:10px;display:block}
+.nav a.c{color:#fff;font-weight:600;padding:12px 4px}
+.hg{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;padding:56px 0 80px}
+.ht{flex:1 1 380px;max-width:700px}
+.pill{display:inline-block;background:var(--o);color:var(--gd);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+h1{margin:20px 0 16px;font-size:52px;line-height:1.1;font-weight:800}
+.lead{margin:0 0 32px;font-size:20px;color:var(--gl)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+/* phone */
+.stage{position:relative;flex:0 0 auto;margin:0 auto;padding:10px 30px}
+.phone{position:relative;width:250px;height:480px;border-radius:38px;background:var(--gd);border:3px solid var(--o);padding:10px;box-shadow:0 24px 48px rgba(0,0,0,.4);animation:fl 5s ease-in-out infinite}
+.notch{position:absolute;top:14px;left:50%;width:70px;height:6px;margin-left:-35px;border-radius:9px;background:#000;opacity:.5;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:28px;background:var(--bg);overflow:hidden}
+.bar{background:var(--g);color:#fff;padding:26px 16px 12px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.bar i{width:20px;height:20px;border-radius:50%;background:var(--o)}
+.s{position:absolute;inset:0;opacity:0;animation:cyc 9s infinite;padding:0 0 0}
+.s:nth-child(2){animation-delay:3s}.s:nth-child(3){animation-delay:6s}
+.in{padding:12px 14px}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.card b{color:var(--g)}
+.big{font-size:24px;font-weight:800;display:block}
+.lab{font-size:11px;color:var(--m)}
+.row2{display:flex;gap:8px}.row2>div{flex:1;border-radius:14px;padding:10px;font-size:11px;color:var(--m)}
+.row2 b{display:block;font-size:15px}
+.vend{display:block;text-align:center;background:var(--o);color:var(--gd);font-weight:800;padding:10px;border-radius:12px;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin:8px 0}
+.bars span{flex:1;background:#BFDCCB;border-radius:5px;transform-origin:bottom;animation:gr 3s infinite}
+.bars span:last-child{background:var(--o)}
+.pg{height:6px;border-radius:9px;background:var(--b);margin-top:5px;overflow:hidden}.pg i{display:block;height:100%;background:var(--g)}
+.low .pg i{background:#C0392B}
+.chip{position:absolute;background:#fff;color:var(--t);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.c1{left:-14px;top:70px;animation:fl 4s ease-in-out infinite .5s}
+.c2{right:-14px;bottom:80px;animation:fl 4.5s ease-in-out infinite 1s}
+.c2 em{background:var(--o);color:var(--gd)}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes cyc{0%{opacity:0;transform:translateX(30px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateX(-30px)}}
+@keyframes gr{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}
+/* marquee */
+.mq{background:var(--o);color:var(--gd);font-weight:800;overflow:hidden;white-space:nowrap;padding:12px 0}
+.mq div{display:inline-block;animation:mq 22s linear infinite;padding-left:100%}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* scenes */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.fig{margin:0;border-radius:22px;overflow:hidden;position:relative;background:var(--gl);transition:transform .3s}
+.fig:hover{transform:translateY(-6px) rotate(-.6deg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(11,46,31,.88);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.f{background:#fff;border:1px solid var(--b);border-radius:16px;padding:24px;transition:.25s}
+.f:hover{border-color:var(--g);box-shadow:0 12px 28px rgba(15,81,50,.12);transform:translateY(-4px)}
+.ic{width:56px;height:56px;border-radius:16px;background:var(--gl);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ic svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.f h3{margin:0 0 8px;font-size:20px}.f p{margin:0;color:var(--m)}
+/* compare */
+.tabs{display:inline-flex;background:var(--gl);border-radius:999px;padding:5px;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:700;border:0;background:none;padding:12px 22px;border-radius:999px;cursor:pointer;color:var(--g)}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+.cmp{display:none;background:#fff;border:2px solid var(--g);border-radius:18px;padding:24px;gap:24px;align-items:center;flex-wrap:wrap}
+.cmp.on{display:flex}.cmp.bad{border-color:#E8C9C4}
+.cmp svg{flex:0 0 240px;max-width:100%;height:auto;margin:0 auto}
+.cmp div{flex:1 1 260px}.cmp h3{margin:0 0 8px;font-size:22px}.cmp p{margin:0;color:var(--m)}
+/* demos */
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.vc{text-align:center}
+.vc h3{margin:14px 0 4px;font-size:18px}.vc p{margin:0;color:var(--m)}
+.dp{position:relative;width:210px;height:400px;margin:0 auto;border-radius:32px;background:var(--gd);border:3px solid var(--o);padding:8px;box-shadow:0 18px 36px rgba(15,81,50,.25)}
+.dp .scr{border-radius:24px;text-align:left}
+.dp .bar{padding:20px 14px 10px;font-size:15px}
+.n{position:absolute;top:-14px;left:50%;margin-left:-16px;width:32px;height:32px;border-radius:50%;background:var(--o);color:var(--gd);font-weight:800;display:flex;align-items:center;justify-content:center;z-index:4}
+.it{opacity:0;animation:pop 8s infinite}
+.it:nth-child(2){animation-delay:.8s}.it:nth-child(3){animation-delay:1.6s}
+@keyframes pop{0%{opacity:0;transform:translateX(-16px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px;padding:8px 2px;opacity:0;animation:pop 8s 2.4s infinite}
+.ok{display:block;text-align:center;background:var(--g);color:#fff;font-weight:800;padding:10px;border-radius:12px;margin-top:8px;opacity:0;animation:pop 8s 3.4s infinite}
+.fld{background:#fff;border:1px solid var(--b);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:12px;color:var(--m);overflow:hidden;white-space:nowrap}
+.fld span{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;color:var(--t);font-weight:600;animation:ty 8s steps(14) infinite}
+.fld:nth-child(2) span{animation-delay:1.2s}.fld:nth-child(3) span{animation-delay:2.4s}
+@keyframes ty{0%{width:0}18%,90%{width:100%}100%{width:0}}
+.big2{font-size:30px;font-weight:800;color:var(--g);text-align:center;margin:6px 0}
+.cf{position:absolute;left:14px;right:14px;bottom:18px;background:var(--o);color:var(--gd);font-weight:800;text-align:center;padding:12px;border-radius:12px;animation:bl 8s infinite}
+@keyframes bl{0%,55%{background:var(--o)}62%,100%{background:var(--g);color:#fff}}
+.dp .bars{height:110px}
+/* roles & prices */
+.rl{background:var(--gl);border-radius:16px;padding:24px}.rl h3{margin:0 0 8px;font-size:20px;color:var(--g)}.rl p{margin:0}
+.pr{background:#fff;border:2px solid var(--b);border-radius:16px;padding:28px}.pr.h{border-color:var(--o);position:relative}
+.pr.h:before{content:"Populaire";position:absolute;top:-13px;right:20px;background:var(--o);color:var(--gd);font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
+.pr h3{margin:0;font-size:22px}.pr .p{margin:12px 0;font-size:36px;font-weight:800}.pr .p span{font-size:16px;font-weight:500;color:var(--m)}.pr p{margin:0;color:var(--m)}
+.end{background:var(--g);color:#fff;border-radius:24px;padding:48px 32px;text-align:center;margin:56px 0 72px}
+.end h2{margin-bottom:12px}.end p{margin:0 0 28px;font-size:18px;color:var(--gl)}
+.end .wa{margin:24px 0 0;font-size:16px}.end .wa a{color:#fff;font-weight:700;text-decoration:underline}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.on{opacity:1;transform:none}
+@media(max-width:600px){h1{font-size:36px}h2{font-size:28px}.chip{font-size:12px}.c1{left:-4px}.c2{right:-4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.s:first-child,.it,.tot,.ok{opacity:1}.fld span{width:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="w">
+<div class="nav">
+<div class="logo"><img id="lg" src="data:image/png;base64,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" alt="Logo Ma Boutique" width="44" height="44">Ma Boutique</div>
+<a class="c" href="https://ma-boutique-app.github.io/ma-boutique/">Se connecter</a>
+</div>
+<div class="hg">
+<div class="ht">
+<span class="pill">7 jours d’essai gratuit</span>
+<h1>Gérez votre boutique depuis votre téléphone</h1>
+<p class="lead">Fini le cahier perdu et les erreurs de calcul. Vendez, suivez votre stock, vos dettes et votre bénéfice depuis une appli simple, qui s’installe sur votre téléphone.</p>
+<div class="cta">
+<a class="btn b1" href="https://ma-boutique-app.github.io/ma-boutique/">Essayer gratuitement</a>
+<a class="btn b2" href="#demo">Voir en action</a>
+<a class="btn b2" href="#tarifs">Voir les tarifs</a>
+</div>
+</div>
+<div class="stage" aria-label="Aperçu animé de l’application Ma Boutique">
+<div class="phone"><div class="notch"></div>
+<div class="scr">
+<div class="s"><div class="bar">Ma Boutique<i></i></div><div class="in">
+<div class="card" style="display:block"><span class="lab">Ventes du jour</span><span class="big">245 000 GNF</span></div>
+<div class="row2"><div style="background:var(--gl)">Bénéfice<b style="color:var(--g)">+ 82 000</b></div><div style="background:#FFF3D1">Dettes clients<b style="color:#8A5D00">35 000</b></div></div>
+<div class="lab" style="margin-top:12px;font-weight:700;color:var(--t)">Ventes de la semaine</div>
+<div class="bars"><span style="height:35%"></span><span style="height:55%;animation-delay:.1s"></span><span style="height:45%;animation-delay:.2s"></span><span style="height:75%;animation-delay:.3s"></span><span style="height:60%;animation-delay:.4s"></span><span style="height:95%;animation-delay:.5s"></span></div>
+<div class="card">Riz 25 kg · 2 sacs<b>560 000</b></div>
+<span class="vend">Vendre</span></div></div>
+<div class="s"><div class="bar">Stock<i></i></div><div class="in">
+<div class="card" style="display:block">Riz 25 kg · 12 sacs<div class="pg"><i style="width:80%"></i></div></div>
+<div class="card" style="display:block">Sucre 50 kg · 7 sacs<div class="pg"><i style="width:55%"></i></div></div>
+<div class="card low" style="display:block">Huile 5 L · <b style="color:#C0392B">4 restants</b><div class="pg"><i style="width:15%"></i></div></div>
+<div class="card" style="display:block">Savon · 60 pièces<div class="pg"><i style="width:70%"></i></div></div>
+<div class="card low" style="display:block">Lait en poudre · <b style="color:#C0392B">2 restants</b><div class="pg"><i style="width:8%"></i></div></div>
+<span class="vend">Ajouter un produit</span></div></div>
+<div class="s"><div class="bar">Dettes clients<i></i></div><div class="in">
+<div class="card"><span>Mamadou D.</span><b style="color:#8A5D00">15 000</b></div>
+<div class="card"><span>Fanta K.</span><b style="color:#8A5D00">12 000</b></div>
+<div class="card"><span>Ibrahima S.</span><b style="color:#8A5D00">8 000</b></div>
+<div class="card" style="background:var(--gl)"><span class="lab">Total à récupérer</span><b>35 000 GNF</b></div>
+<span class="vend">Encaisser</span></div></div>
+</div></div>
+<div class="chip c1"><em>✓</em>Vente enregistrée</div>
+<div class="chip c2"><em>€</em>Dette récupérée</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="mq" aria-hidden="true"><div>Ventes ✦ Stock ✦ Dépenses ✦ Dettes ✦ Bilan du mois ✦ Orange Money ✦ MTN MoMo ✦ 7 jours gratuits ✦ Ventes ✦ Stock ✦ Dépenses ✦ Dettes ✦ Bilan du mois ✦ Orange Money ✦ MTN MoMo ✦ 7 jours gratuits</div></div>
+
+<main class="w">
+
+<section class="rv">
+<h2>Une boutique qui tourne, partout</h2>
+<p class="sub">Pour la petite boutique de quartier comme pour le grand magasin.</p>
+<div class="gal">
+<figure class="fig"><svg viewBox="0 0 320 240" role="img" aria-label="Boutique de quartier avec sacs de riz et auvent rayé"><rect width="320" height="240" fill="#E4F1EA"/><circle cx="270" cy="44" r="26" fill="#F2A900"/><rect x="0" y="190" width="320" height="50" fill="#BFDCCB"/><rect x="40" y="70" width="240" height="120" fill="#fff"/><rect x="30" y="44" width="260" height="38" rx="5" fill="#F2A900"/><g fill="#0F5132"><rect x="30" y="44" width="32" height="38"/><rect x="94" y="44" width="32" height="38"/><rect x="158" y="44" width="32" height="38"/><rect x="222" y="44" width="32" height="38"/></g><rect x="62" y="108" width="70" height="82" rx="4" fill="#0B2E1F"/><rect x="150" y="120" width="52" height="70" rx="8" fill="#D9C79A"/><rect x="208" y="132" width="52" height="58" rx="8" fill="#C9B37A"/><rect x="160" y="136" width="32" height="14" rx="3" fill="#fff"/><circle cx="100" cy="150" r="14" fill="#F2A900"/></svg><figcaption>La boutique de quartier</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 320 240" role="img" aria-label="Commerçant qui tient son téléphone avec les ventes du jour"><rect width="320" height="240" fill="#FFF3D1"/><circle cx="60" cy="50" r="70" fill="#F2A900" opacity=".25"/><circle cx="110" cy="70" r="24" fill="#6B4226"/><path d="M62 230c0-50 20-86 48-86s48 36 48 86z" fill="#0F5132"/><rect x="170" y="70" width="86" height="150" rx="16" fill="#0B2E1F"/><rect x="177" y="80" width="72" height="130" rx="10" fill="#FBFAF5"/><rect x="177" y="80" width="72" height="26" rx="10" fill="#0F5132"/><text x="213" y="136" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="800" fill="#0F5132">+ 82 000</text><rect x="187" y="150" width="52" height="8" rx="3" fill="#E3E0D2"/><rect x="187" y="166" width="38" height="8" rx="3" fill="#E3E0D2"/><rect x="187" y="184" width="52" height="18" rx="6" fill="#F2A900"/><path d="M150 168l30-10" stroke="#6B4226" stroke-width="12" stroke-linecap="round"/></svg><figcaption>Votre bénéfice en un coup d’œil</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 320 240" role="img" aria-label="Client qui paie par Orange Money ou MTN MoMo"><rect width="320" height="240" fill="#E4F1EA"/><rect x="0" y="170" width="320" height="70" fill="#0F5132"/><rect x="30" y="150" width="260" height="30" rx="6" fill="#0B2E1F"/><circle cx="80" cy="82" r="22" fill="#4A2E1B"/><path d="M40 150c0-40 18-62 40-62s40 22 40 62z" fill="#F2A900"/><circle cx="240" cy="82" r="22" fill="#6B4226"/><path d="M200 150c0-40 18-62 40-62s40 22 40 62z" fill="#fff"/><rect x="120" y="96" width="80" height="48" rx="10" fill="#fff" stroke="#0F5132" stroke-width="3"/><circle cx="160" cy="120" r="14" fill="#0F5132"/><path d="M153 120l5 5 10-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="44" r="14" fill="#F2A900"/><circle cx="180" cy="38" r="14" fill="#fff" stroke="#0F5132" stroke-width="2"/></svg><figcaption>Paiement Orange Money &amp; MTN MoMo</figcaption></figure>
+</div>
+</section>
+
+<section class="rv">
+<h2>Ce que Ma Boutique change pour vous</h2>
+<p class="sub">Moins d’erreurs, moins de pertes, plus de bénéfice.</p>
+<div class="grid">
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h6l5 22h20l4-16H13"/><circle cx="19" cy="39" r="3"/><circle cx="34" cy="39" r="3"/></svg></div><h3>Vendez plus vite</h3><p>Ajoutez plusieurs produits dans un panier, retrouvez-les en tapant leur nom, et donnez un seul reçu au client.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 8v20l-16 8-16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/></svg></div><h3>Ne tombez plus en rupture</h3><p>Voyez ce qu’il reste en stock après chaque vente et sachez quoi racheter avant que le rayon soit vide.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="5"/><path d="M6 21h36"/><circle cx="34" cy="30" r="2.5"/></svg></div><h3>Sachez où part votre argent</h3><p>Notez chaque dépense de la boutique : plus rien n’est oublié, et vous connaissez votre vrai bénéfice.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="15" r="6"/><path d="M6 40c0-8 5-13 12-13s12 5 12 13"/><circle cx="36" cy="32" r="7"/><path d="M36 28v8M33 31h6"/></svg></div><h3>Récupérez vos dettes</h3><p>Chaque client qui prend à crédit est noté avec son montant : vous savez qui vous doit combien, et aucune dette ne se perd.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V30M20 40V22M32 40V14"/><path d="M6 20l12-8 8 4 16-10M36 6h6v6"/></svg></div><h3>Votre bénéfice, sans calcul</h3><p>Le bilan du mois affiche ventes, dépenses et bénéfice. Exportez-le en fichier CSV quand vous en avez besoin.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="6"/></svg></div><h3>Suivez de loin</h3><p>Le patron voit les ventes de son vendeur depuis son propre téléphone, même quand il n’est pas à la boutique.</p></div>
+</div>
+</section>
+
+<section class="rv">
+<h2>Le cahier ou Ma Boutique ?</h2>
+<p class="sub">Choisissez la façon de travailler qui vous fait gagner de l’argent.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="false" data-t="bad">Avec le cahier</button><button role="tab" aria-selected="true" data-t="good">Avec Ma Boutique</button></div>
+<div class="cmp bad" id="bad"><svg viewBox="0 0 200 140" role="img" aria-label="Cahier de comptes désordonné"><rect x="26" y="12" width="148" height="116" rx="8" fill="#fff" stroke="#B9B39A" stroke-width="2" transform="rotate(-4 100 70)"/><g transform="rotate(-4 100 70)" stroke="#CFC9B0" stroke-width="1.5"><path d="M40 38h120M40 54h120M40 70h120M40 86h120M40 102h120"/></g><g transform="rotate(-4 100 70)" stroke="#6B6B6B" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 34c6-6 10 4 16-2s8 4 14-1M44 50c8-4 10 6 18 0M44 66c6-2 8 6 16 1s10 3 14-2"/></g><g transform="rotate(-4 100 70)" stroke="#C0392B" stroke-width="3.5" stroke-linecap="round"><path d="M110 60l36 34M146 60l-36 34"/></g><text x="52" y="108" font-family="Inter,Arial" font-size="14" font-weight="800" fill="#C0392B" transform="rotate(-4 100 70)">???</text></svg><div><h3 style="color:#C0392B">Avec le cahier</h3><p>Pages perdues, calculs faux, dettes oubliées, stock inconnu. Vous ne savez jamais votre vrai bénéfice.</p></div></div>
+<div class="cmp on" id="good"><svg viewBox="0 0 200 140" role="img" aria-label="Téléphone avec ventes enregistrées"><rect x="62" y="6" width="76" height="128" rx="14" fill="#0B2E1F"/><rect x="68" y="14" width="64" height="112" rx="9" fill="#FBFAF5"/><rect x="68" y="14" width="64" height="20" rx="9" fill="#0F5132"/><rect x="68" y="26" width="64" height="8" fill="#0F5132"/><rect x="74" y="42" width="52" height="22" rx="6" fill="#E4F1EA"/><text x="100" y="57" font-family="Inter,Arial" font-size="10" font-weight="800" fill="#0F5132" text-anchor="middle">+ 82 000</text><rect x="74" y="70" width="52" height="8" rx="3" fill="#E3E0D2"/><rect x="74" y="84" width="40" height="8" rx="3" fill="#E3E0D2"/><rect x="74" y="102" width="52" height="16" rx="6" fill="#F2A900"/><circle cx="150" cy="40" r="20" fill="#0F5132"/><path d="M140 40l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 style="color:var(--g)">Avec Ma Boutique</h3><p>Tout est noté, calculé et sauvegardé. Vous voyez vos ventes, votre stock, vos dettes et votre bénéfice en un instant.</p></div></div>
+</section>
+
+<section id="demo" class="rv">
+<h2>Voyez Ma Boutique en action</h2>
+<p class="sub">Trois démonstrations animées : tout se fait en quelques touches.</p>
+<div class="vg">
+<div class="vc"><div class="dp"><span class="n">1</span><div class="scr"><div class="bar">Vendre<i></i></div><div class="in">
+<div class="card it"><span>Riz 25 kg</span><b>280 000</b></div>
+<div class="card it"><span>Huile 5 L</span><b>85 000</b></div>
+<div class="card it"><span>Sucre 1 kg</span><b>12 000</b></div>
+<div class="tot"><span>Total</span><span style="color:var(--g)">377 000</span></div>
+<span class="ok">✓ Vente enregistrée</span></div></div></div><h3>Vendez en 3 touches</h3><p>Un panier, un total, un reçu.</p></div>
+<div class="vc"><div class="dp"><span class="n">2</span><div class="scr"><div class="bar">Créer mon compte<i></i></div><div class="in">
+<div class="fld">Boutique : <span>Chez Mariama</span></div>
+<div class="fld">Téléphone : <span>620 00 00 00</span></div>
+<div class="fld">Mot de passe : <span>••••••••</span></div></div>
+<span class="cf">Essai gratuit 7 jours</span></div></div><h3>Inscrivez-vous en 1 minute</h3><p>Essai gratuit de 7 jours.</p></div>
+<div class="vc"><div class="dp"><span class="n">3</span><div class="scr"><div class="bar">Bilan du mois<i></i></div><div class="in">
+<span class="lab">Bénéfice du mois</span><div class="big2">+ 1 240 000</div>
+<div class="bars"><span style="height:40%"></span><span style="height:60%;animation-delay:.15s"></span><span style="height:50%;animation-delay:.3s"></span><span style="height:80%;animation-delay:.45s"></span><span style="height:100%;animation-delay:.6s"></span></div>
+<div class="row2"><div style="background:var(--gl)">Ventes<b style="color:var(--g)">3,9 M</b></div><div style="background:#FFF3D1">Dépenses<b style="color:#8A5D00">2,6 M</b></div></div></div></div></div><h3>Votre bénéfice, sans calcul</h3><p>Le bilan se fait tout seul.</p></div>
+</div>
+</section>
+
+<section class="rv">
+<h2>Chacun son rôle</h2>
+<p class="sub">Chaque employé a son propre accès protégé par mot de passe : personne ne voit ce qui ne le concerne pas.</p>
+<div class="grid">
+<div class="rl"><h3>Le patron</h3><p>Garde l’œil sur la boutique et voit toutes les ventes du vendeur.</p></div>
+<div class="rl"><h3>Le vendeur</h3><p>Vend, gère le stock et suit les dettes, sans accéder au reste.</p></div>
+<div class="rl"><h3>Le comptable</h3><p>Consulte les bilans pour suivre les comptes.</p></div>
+</div>
+</section>
+
+<section id="tarifs" class="rv">
+<h2>Des tarifs simples</h2>
+<p class="sub">Essai gratuit de 7 jours, puis un abonnement mensuel payable par Orange Money ou MTN MoMo.</p>
+<div class="grid">
+<div class="pr"><h3>Base</h3><div class="p">30 000 GNF<span> / mois</span></div><p>Un vendeur et un comptable.</p></div>
+<div class="pr h"><h3>Complet</h3><div class="p">60 000 GNF<span> / mois</span></div><p>Un vendeur, un comptable et un patron.</p></div>
+</div>
+</section>
+
+<div class="end rv">
+<img id="lg2" alt="Logo Ma Boutique" width="96" height="96" style="border-radius:22px;display:block;margin:0 auto 20px;box-shadow:0 12px 28px rgba(0,0,0,.3)">
+<h2>Prêt à mieux gérer votre boutique ?</h2>
+<p>Créez votre compte en quelques minutes. Aucun paiement pendant l’essai.</p>
+<a class="btn b1" href="https://ma-boutique-app.github.io/ma-boutique/">Commencer l’essai gratuit</a>
+<p class="wa">Une question ? WhatsApp : <a href="https://wa.me/224620838480">+224 620 83 84 80</a></p>
+</div>
+</main>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('.cmp').forEach(function(c){c.classList.toggle('on',c.id===b.dataset.t)});}});
+document.getElementById('lg2').src=document.getElementById('lg').src;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+</script>
+</body>
+</html>
