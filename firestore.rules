@@ -45,6 +45,23 @@ service cloud.firestore {
         && get(shopDoc(s)).data.accessUntil > request.time;
     }
 
+    // Aucun employé de ce type ('vendeurs' ou 'comptables')
+    function noStaff(s, field) {
+      return get(shopDoc(s)).data.get(field, []).size() == 0;
+    }
+
+    // Le vendeur vend ; le patron seulement s'il n'a pas de vendeur
+    function canSell(s) {
+      return hasRole(s, ['vendeur'])
+        || (hasRole(s, ['patron']) && noStaff(s, 'vendeurs'));
+    }
+
+    // Le comptable gère les dépenses ; le patron seulement sans comptable
+    function canAccount(s) {
+      return hasRole(s, ['comptable'])
+        || (hasRole(s, ['patron']) && noStaff(s, 'comptables'));
+    }
+
     function validProduct(d) {
       return d.name is string
         && d.name.size() > 0
@@ -57,8 +74,22 @@ service cloud.firestore {
 
     function validSale(d) {
       return d.by == request.auth.uid
+        && !d.keys().hasAny(['canceled', 'cancelBy', 'cancelAt', 'cancelReason'])
         && d.total is number
         && d.total >= 0;
+    }
+
+    // Annulation tracée : qui, quand, pourquoi (rien n'est effacé)
+    function validCancel() {
+      return resource.data.get('canceled', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['canceled', 'cancelBy', 'cancelAt', 'cancelReason'])
+        && request.resource.data.canceled == true
+        && request.resource.data.cancelBy == request.auth.uid
+        && request.resource.data.cancelAt == request.time
+        && request.resource.data.cancelReason is string
+        && request.resource.data.cancelReason.size() >= 3
+        && request.resource.data.cancelReason.size() <= 150;
     }
 
     function validExpense(d) {
@@ -72,6 +103,24 @@ service cloud.firestore {
         && d.paid is number
         && d.paid >= 0
         && d.paid <= d.amount;
+    }
+
+    function validClient(d) {
+      return d.keys().hasOnly(['name', 'phone', 'address', 'note', 'by'])
+        && d.name is string
+        && d.name.size() > 0
+        && d.name.size() <= 80
+        && d.phone is string
+        && d.phone.size() <= 20
+        && d.get('address', '') is string
+        && d.get('address', '').size() <= 150
+        && d.get('note', '') is string
+        && d.get('note', '').size() <= 300;
+    }
+
+    function keepsAuthor() {
+      return !request.resource.data.diff(resource.data)
+        .affectedKeys().hasAny(['by']);
     }
 
     // PROFILS UTILISATEURS
@@ -114,6 +163,30 @@ service cloud.firestore {
     // BOUTIQUES
     match /shops/{shop} {
 
+      // Ajout ou retrait d'UN employé, cohérent avec la collection members
+      function staffChange(field, role) {
+        let before = resource.data.get(field, []);
+        let after = request.resource.data.get(field, []);
+        return request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly([field])
+          && after is list
+          && (
+            (
+              after.size() == before.size() + 1
+              && after.hasAll(before)
+              && !exists(memberPath(shop, after.removeAll(before)[0]))
+              && getAfter(memberPath(shop, after.removeAll(before)[0]))
+                   .data.role == role
+            )
+            ||
+            (
+              after.size() + 1 == before.size()
+              && before.hasAll(after)
+              && !existsAfter(memberPath(shop, before.removeAll(after)[0]))
+            )
+          );
+      }
+
       allow read: if admin()
         || isMember(shop)
         || (
@@ -121,7 +194,17 @@ service cloud.firestore {
           && resource.data.get('ownerUid', '') == request.auth.uid
         );
 
-      allow update, delete: if admin();
+      allow update: if admin()
+        || (
+          hasRole(shop, ['patron'])
+          && active(shop)
+          && (
+            staffChange('vendeurs', 'vendeur')
+            || staffChange('comptables', 'comptable')
+          )
+        );
+
+      allow delete: if admin();
 
       allow create: if admin()
         || (
@@ -139,11 +222,8 @@ service cloud.firestore {
           && request.resource.data.plan == 'complet'
           && request.resource.data.blocked == false
           && request.resource.data.type in [
-            'boutique',
-            'boulangerie',
-            'pharmacie',
-            'quincaillerie',
-            'restaurant'
+            'boutique', 'boulangerie', 'pharmacie',
+            'quincaillerie', 'restaurant'
           ]
           && request.resource.data.name is string
           && request.resource.data.name.size() > 0
@@ -190,6 +270,8 @@ service cloud.firestore {
             && request.resource.data.role in ['vendeur', 'comptable']
             && request.resource.data.email is string
             && request.resource.data.email.size() <= 100
+            && uid in getAfter(shopDoc(shop)).data.get(
+                 request.resource.data.role + 's', [])
           )
           || (
             signedIn()
@@ -207,6 +289,8 @@ service cloud.firestore {
             hasRole(shop, ['patron'])
             && active(shop)
             && uid != request.auth.uid
+            && !(uid in getAfter(shopDoc(shop)).data.get('vendeurs', []))
+            && !(uid in getAfter(shopDoc(shop)).data.get('comptables', []))
           );
       }
 
@@ -240,20 +324,46 @@ service cloud.firestore {
         );
       }
 
+      // CLIENTS
+      match /clients/{id} {
+
+        allow read: if admin()
+          || hasRole(shop, ['patron', 'vendeur']);
+
+        allow create: if hasRole(shop, ['patron', 'vendeur'])
+          && active(shop)
+          && validClient(request.resource.data)
+          && request.resource.data.by == request.auth.uid;
+
+        allow update: if hasRole(shop, ['patron', 'vendeur'])
+          && active(shop)
+          && validClient(request.resource.data)
+          && keepsAuthor();
+
+        allow delete: if hasRole(shop, ['patron'])
+          && active(shop);
+      }
+
       // VENTES
       match /sales/{id} {
 
         allow read: if admin()
           || hasRole(shop, ['patron', 'vendeur', 'comptable']);
 
-        allow create: if hasRole(shop, ['patron', 'vendeur'])
+        allow create: if canSell(shop)
           && active(shop)
           && validSale(request.resource.data);
 
-        allow update: if false;
+        // Le vendeur annule ses propres ventes, le patron toutes
+        allow update: if active(shop)
+          && validCancel()
+          && (
+            hasRole(shop, ['patron'])
+            || (hasRole(shop, ['vendeur'])
+                && resource.data.by == request.auth.uid)
+          );
 
-        allow delete: if hasRole(shop, ['patron'])
-          && active(shop);
+        allow delete: if false;
       }
 
       // DEPENSES
@@ -262,12 +372,34 @@ service cloud.firestore {
         allow read: if admin()
           || hasRole(shop, ['patron', 'comptable']);
 
-        allow create, update: if hasRole(shop, ['patron'])
+        allow create: if canAccount(shop)
           && active(shop)
-          && validExpense(request.resource.data);
+          && validExpense(request.resource.data)
+          && request.resource.data.by == request.auth.uid;
 
-        allow delete: if hasRole(shop, ['patron'])
-          && active(shop);
+        // Une erreur s'annule avec un motif, puis on ressaisit
+        allow update: if canAccount(shop)
+          && active(shop)
+          && validCancel();
+
+        allow delete: if false;
+      }
+
+      // CLOTURES DE CAISSE (non modifiables)
+      match /closings/{id} {
+
+        allow read: if admin()
+          || hasRole(shop, ['patron', 'vendeur', 'comptable']);
+
+        allow create: if canSell(shop)
+          && active(shop)
+          && request.resource.data.keys()
+            .hasOnly(['expected', 'counted', 'by', 'at'])
+          && request.resource.data.expected is number
+          && request.resource.data.counted is number
+          && request.resource.data.counted >= 0
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time;
       }
 
       // DETTES
@@ -276,32 +408,32 @@ service cloud.firestore {
         allow read: if admin()
           || hasRole(shop, ['patron', 'vendeur']);
 
-        allow create: if active(shop)
+        allow create: if canSell(shop)
+          && active(shop)
           && validDebt(request.resource.data)
+          && request.resource.data.by == request.auth.uid
           && (
             hasRole(shop, ['patron'])
-            ||
-            (
-              hasRole(shop, ['vendeur'])
-              && request.resource.data.paid == 0
-            )
+            || request.resource.data.paid == 0
           );
 
-        allow update: if active(shop) && (
-          (
-            hasRole(shop, ['patron'])
-            && validDebt(request.resource.data)
-          )
-          ||
-          (
-            hasRole(shop, ['vendeur'])
-            && request.resource.data.diff(resource.data)
-              .affectedKeys().hasOnly(['paid'])
-            && request.resource.data.paid is number
-            && request.resource.data.paid >= resource.data.paid
-            && request.resource.data.paid <= resource.data.amount
-          )
-        );
+        allow update: if canSell(shop)
+          && active(shop)
+          && keepsAuthor()
+          && (
+            (
+              hasRole(shop, ['patron'])
+              && validDebt(request.resource.data)
+            )
+            ||
+            (
+              request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['paid'])
+              && request.resource.data.paid is number
+              && request.resource.data.paid >= resource.data.paid
+              && request.resource.data.paid <= resource.data.amount
+            )
+          );
 
         allow delete: if hasRole(shop, ['patron'])
           && active(shop);
