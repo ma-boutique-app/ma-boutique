@@ -38,6 +38,21 @@ document.getElementById('f').onchange = function () {
   };
   r.readAsText(file);
 };
+<script>
+(function(){
+var d=document.getElementById('demo');
+if(!d||document.getElementById('videos'))return;
+function c(n,t,p){return '<div class="vc"><video controls playsinline preload="none" poster="media/poster'+n+'.jpg" src="media/video'+n+'.mp4" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;background:#000"></video><h3>'+t+'</h3><p>'+p+'</p></div>';}
+var s=document.createElement('section');
+s.id='videos';
+s.className='rv on';
+s.innerHTML='<h2>Ma Boutique en vidéo</h2><p class="sub">Trois courtes vidéos pour tout comprendre.</p><div class="vg">'
++c(1,'Fini le cahier perdu','Les calculs sans fin, c’est terminé.')
++c(2,'Inscrivez-vous en 1 minute','Essai gratuit de 7 jours.')
++c(3,'Présentation complète','Découvrez toute l’application.')
++'</div>';
+d.parentNode.insertBefore(s,d);
+})();
 </script>
 </body>
 </html>
