@@ -4,7 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ma Boutique</title>
+<title>Ma Boutique</title><meta property="og:title" content="Ma Boutique : gérez votre commerce">
+<meta property="og:description" content="Ventes, stock et dettes sur votre téléphone. Essai gratuit 7 jours.">
+<meta property="og:image" content="https://ma-boutique-app.github.io/ma-boutique/apercu.png">
+<meta name="theme-color" content="#14603e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f5f7f4;--c:#fff;--t:#1c2a23;--m:#66766d;--p:#1f7a4d;--r:#c0392b;--b:#dde4df}
 @media(prefers-color-scheme:dark){:root{--bg:#111613;--c:#1a221d;--t:#edf3ee;--m:#98a89e;--p:#3fb27a;--r:#ff7b6b;--b:#2a352e}}
@@ -77,7 +82,7 @@ import {
  writeBatch,increment,serverTimestamp,Timestamp
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-const PAY='+224620838480/+224662494554';
+const PAY='+224620838480/+224662494554 ou par PayCard au 276 412 795';
 
 const PM=['Espèces','Orange Money','MTN MoMo'],
 CAT0='Achat de marchandise',
@@ -1193,5 +1198,6 @@ document.addEventListener('change',e=>{
 
 show('login');
 </script>
+<script src="ajouts.js"></script>
 </body>
 </html>
